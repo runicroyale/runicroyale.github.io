@@ -146,6 +146,11 @@ table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:8px 10px;
 .nob{cursor:default}.nob:hover{transform:none!important}.tri .odds li{line-height:1.2}
 .gtk{display:inline-flex;gap:4px;padding:4px;border-radius:8px 18px;background:#140f2e}.gtk button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:16px;color:#cfc8ff;background:none;border:0;border-radius:6px 14px;padding:5px 12px 5px 8px;cursor:pointer;min-height:36px}.gtk button.on{background:#5a45d6;color:#fff}.gtk button:focus-visible{outline:3px solid #ffcf4a}
 .gpk{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}.gpk button{padding:3px 0!important;min-height:36px}.gpk button span{display:none}.gpk button canvas{width:100%;max-width:46px;height:auto}
+
+#drn{position:fixed;left:0;right:0;bottom:12px;z-index:12;display:none;flex-direction:column;align-items:center;gap:6px;pointer-events:none;padding:0 10px}#drn.on{display:flex}#drn>*{pointer-events:auto}#drn>p{margin:0;color:#fff;text-shadow:0 2px 0 #140f2e;pointer-events:none;text-align:center}
+.dbr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:9px 13px;background:#1d1748f0;border:4px solid var(--ink);border-radius:10px 26px}.dtg{color:#ffd93b;font-size:16px;white-space:nowrap}.dnm{display:flex;align-items:center;gap:8px;width:250px;height:46px;padding:2px 12px 2px 6px;font:inherit;color:#fff;text-align:left;background:#2c2370;border:3px solid var(--ink);border-radius:8px 18px;cursor:pointer;overflow:hidden}.dnm span,.dpl span{display:flex;flex-direction:column;min-width:0;line-height:1.15}.dnm b,.dpl b{font-weight:400;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dnm small,.dpl small{font-size:12.5px;color:#cfc8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dzz{display:flex;align-items:center;gap:5px}.dzr{width:150px;accent-color:#ffcf4a}.dls{display:none;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:5px;width:min(760px,96vw);max-height:38vh;overflow:auto;padding:9px;background:#1d1748f0;border:4px solid var(--ink);border-radius:10px 26px}.dls.on{display:grid}.dpl{display:flex;align-items:center;gap:7px;padding:3px 9px 3px 4px;font:inherit;color:#fff;text-align:left;background:#2c2370;border:2px solid transparent;border-radius:7px 15px;cursor:pointer}.dpl.rl b{color:#7dffb0}.dpl.me{border-color:#ffd93b}.dpl:focus-visible,.dnm:focus-visible{outline:3px solid #ffcf4a}
+#drb{position:fixed;right:18px;top:74px;z-index:11;display:none}#drb.on{display:block}
 .gate .dlg{max-width:470px;text-align:center}.gate .btn{display:block;width:100%;margin-top:12px}.gate .btn.o{font-size:21px;padding:13px}.gate p{margin:8px 0 0}.gate a{color:#8ff5ea}.glg svg{width:min(100%,330px);height:auto}#gst{background:#ff8a3c}
 @media(max-width:1180px){#gst span{display:none}}
 .gfm{text-align:left}.fld{display:block;margin-top:10px;font-size:15px}.fld>span:first-child{display:block;margin-bottom:4px}.fld input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;color:#fff;background:var(--deep);border:3px solid var(--line);border-radius:11px;padding:9px 12px}.fld input:focus-visible{outline:3px solid #8ff5ea;outline-offset:1px}.pwb{position:relative;display:block}.pwb input{padding-right:74px}.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:inherit;font-size:14px;color:#8ff5ea;background:none;border:0;padding:8px 9px;cursor:pointer}
@@ -486,7 +491,7 @@ function map(x,y,m,big){const k=m/620;X.setTransform(DPR,0,0,DPR,0,0);box(x,y,m,
 const hud0=hud;hud=function(dt){hud0(dt);const W=innerWidth,H=innerHeight;
  if(hit(SNOW,cam.x,cam.y)&&state!='lobby'){X.fillStyle='#fff';for(let i=0;i<70;i++){X.beginPath();X.arc((i*173+T*25)%W,(i*131+T*(50+i%5*9))%H,2+i%3,0,7);X.fill()}}
  map(12,12,Math.min(170,W*.28));
- const at=zoneAt(P.x,P.y);if(at)txt(at[0],W/2,86,26,'center','#ffe14d');
+ const at=zoneAt(camOn().x,camOn().y);if(at)txt(at[0],W/2,86,26,'center','#ffe14d');
 };
 Object.assign(G.smg,{len:44});Object.assign(G.shotgun,{len:56});Object.assign(G.rifle,{len:64});
 const GC={pistol:17,smg:27,shotgun:26,rifle:29};
@@ -1509,7 +1514,7 @@ function roofs(dt){if(!sprScale)warm();for(const h of houses){if(!vis(h.x+h.w/2,
  h.a+=(to-h.a)*Math.min(1,dt*8);if(h.a>.995)h.a=1;if(h.a<.02)continue;X.globalAlpha=h.a;put(roofSpr(h),h.x+h.w/2,h.y+h.h/2,h.w+80,h.h+80);if(h.S&&h.S.art=='dome'){}deco(h);X.globalAlpha=1}}
 // ---- the map is a real picture of the island
 const OV={c:null};
-function makeMap(){const n=1400,c=document.createElement('canvas');c.width=c.height=n;const s=[X,VW,VH,Z,cam.x,cam.y,state,T,SAVE.set.parts];X=c.getContext('2d');VW=VH=n;Z=n/S;cam.x=cam.y=S/2;state='menu';T=1;sprScale=.2;const da=houses.map(h=>h.a);for(const h of houses)h.a=1;try{setW();ground();drawProps2();drawHouses();roofs(0);for(const t of trees){X.globalAlpha=1;leaf(t,0)}}finally{sprScale=0;[X,VW,VH,Z,cam.x,cam.y,state,T]=s;houses.forEach((h,i)=>h.a=da[i]);for(const[k,v]of SPR)if(k.endsWith('@0.2')){SPR.delete(k);sprPx-=v.width*v.height}}OV.c=c}
+function makeMap(n){n=n>0?n:1400;const c=document.createElement('canvas');c.width=c.height=n;const s=[X,VW,VH,Z,cam.x,cam.y,state,T,SAVE.set.parts];X=c.getContext('2d');VW=VH=n;Z=n/S;cam.x=cam.y=S/2;state='menu';T=1;sprScale=.2;const da=houses.map(h=>h.a);for(const h of houses)h.a=1;try{setW();ground();drawProps2();drawHouses();roofs(0);for(const t of trees){X.globalAlpha=1;leaf(t,0)}}finally{sprScale=0;[X,VW,VH,Z,cam.x,cam.y,state,T]=s;houses.forEach((h,i)=>h.a=da[i]);for(const[k,v]of SPR)if(k.endsWith('@0.2')){SPR.delete(k);sprPx-=v.width*v.height}}OV.c=c}
 function map(x,y,m,big){X.setTransform(DPR,0,0,DPR,0,0);const Q=camOn();box(x,y,m,m,'#3f82d0',12);X.save();path(x,y,m,m,12);X.clip();if(!OV.c)makeMap();const W=big?S:3400,k=m/W,ox=big?0:clamp(Q.x-W/2,-300,S-W+300),oy=big?0:clamp(Q.y-W/2,-300,S-W+300);X.drawImage(OV.c,x-ox*k,y-oy*k,S*k,S*k);
  if(big){X.lineWidth=1;X.strokeStyle='#ffffff30';X.beginPath();for(let i=1;i<10;i++){X.moveTo(x+m*i/10,y);X.lineTo(x+m*i/10,y+m);X.moveTo(x,y+m*i/10);X.lineTo(x+m,y+m*i/10)}X.stroke()}
  const px=v=>x+(v-ox)*k,py=v=>y+(v-oy)*k;if(storm.r<8e4){X.beginPath();X.rect(x,y,m,m);X.arc(px(storm.x),py(storm.y),storm.r*k,0,7);X.fillStyle=UIC.storm;X.fill('evenodd');for(const[a,b,r,c]of[[storm.x,storm.y,storm.r,UIC.ring],[storm.nx,storm.ny,storm.nr,'#fff']]){X.beginPath();X.arc(px(a),py(b),r*k,0,7);X.lineWidth=big?4:2.5;X.strokeStyle=c;X.stroke()}}
@@ -2709,11 +2714,11 @@ Object.assign(DA,{
 // how many drop in each match: real players first, bots fill the rest
 const MAXP=40;
 const NET={room:null,ok:false,me:'me',seq:0,evs:[],seen:{},mid:null,list:[],t0:0,last:0,why:'',
- ev(...e){if(!this.mid||this.list.length<2)return;this.evs.push([++this.seq,...e]);if(this.evs.length>90)this.evs.shift()},
+ ev(...e){if(!this.mid||this.list.length<2&&!this.wtc)return;this.evs.push([++this.seq,...e]);if(this.evs.length>90)this.evs.shift()},
  peers(){try{return this.room?this.room.peers():[]}catch(e){return[]}},
  alive(p){return p.sameTab||p.peer==this.me||Date.now()-p.updatedAt<4000},
  inMatch(){return this.peers().filter(p=>p.presence.ph=='M'&&p.presence.mid==this.mid&&this.alive(p))},
- host(){if(!this.mid||this.list.length<2)return true;if(this._ht==T)return this._h;this._ht=T;const m=this.inMatch().map(p=>p.peer);const f=this.list.find(q=>q==this.me||m.includes(q));return this._h=f==this.me}};
+ host(){if(DRN.live)return false;if(!this.mid||this.list.length<2)return true;if(this._ht==T)return this._h;this._ht=T;const m=this.inMatch().map(p=>p.peer);const f=this.list.find(q=>q==this.me||m.includes(q));return this._h=f==this.me}};
 const cleanName=s=>(typeof s=='string'?s:'').replace(/[^\w \-.!?]/g,'').trim().slice(0,14)||'Player';
 const num=(v,d=0)=>typeof v=='number'&&isFinite(v)?v:d;
 async function netStart(){try{const c=window.claude;if(!c||!c.use){NET.why='preview';return}const r=await c.use('room');if(!r){NET.why='signed out';return}NET.room=r;
@@ -2734,16 +2739,16 @@ function lobbyTick(dt){const isL=lead()==NET.me;if(isL){LB.t-=dt;const c=lobbyPe
 function launch(){const l=[NET.me,...lobbyPeers().map(p=>p.peer).filter(p=>p!=NET.me)].slice(0,MAXP);LB.go={mid:'m'+Date.now().toString(36)+NET.me.slice(0,4),seed:RND()*4294967296>>>0,list:l};netSay({go:LB.go});startMatch(LB.go)}
 function startMatch(go){if(state=='loading')return;state='loading';showLoad(true);
  const names=go.list.map(id=>{const p=NET.peers().find(q=>q.peer==id);return p?{n:cleanName(p.presence.n),pa:p.presence.pa,sk:p.presence.sk,bb:p.presence.bb,gs:p.presence.gs,ml:p.presence.ml}:{}});
- setTimeout(()=>{NET.mid=go.mid;NET.list=go.list;NET.seq=0;NET.evs=[];NET.seen={};netSay({ph:'M',fq:null,fr:null,iv:null,mid:go.mid,go:go.list[0]==NET.me?go:null,t:null,bl:null,e:[],s:null});
+ setTimeout(()=>{NET.mid=NET.gm=go.mid;NET.go={mid:go.mid,seed:go.seed,list:go.list,md:go.md,tm:go.tm,nf:go.nf};NET.wtc=0;NET.list=go.list;NET.seq=0;NET.evs=[];NET.seen={};netSay({ph:'M',fq:null,fr:null,iv:null,mid:go.mid,go:go.list[0]==NET.me?go:null,t:null,bl:null,e:[],s:null});
   buildMatch(go.seed,go.list,names,go);state='play';showLoad(false);matchT0=performance.now();music(false);sfx('depart')},350)}
 let matchT0=0,FL=null,quitting=false;
 function buildMatch(seed,list,names,go){seeded(seed,()=>{genning=true;IID=0;gen();extraLoot();solidChests();snowPiles();cleanLoot();genning=false;
-  const p0=P,bots=actors.slice(1),me=Math.max(0,list.indexOf(NET.me)),hum=list.map((id,i)=>{let a=p0;if(i!=me){a=actor(p0.x,p0.y,names[i].n||'Player',['#f7cf46','#f7a046','#f7e27a'][i%3]);a.net=id;a.para=names[i].pa;a.sk=skId(names[i].sk);a.bb=bbId(names[i].bb);a.gs=gsRead(names[i].gs);a.ml=mlId(names[i].ml)}return a});
+  const p0=P,bots=actors.slice(1),me=DRN.live?-1:Math.max(0,list.indexOf(NET.me)),hum=list.map((id,i)=>{let a=p0;if(i!=me){const mr=Math.random;if(me<0&&!i)Math.random=RND;a=actor(p0.x,p0.y,names[i].n||'Player',['#f7cf46','#f7a046','#f7e27a'][i%3]);Math.random=mr;a.net=id;a.para=names[i].pa;a.sk=skId(names[i].sk);a.bb=bbId(names[i].bb);a.gs=gsRead(names[i].gs);a.ml=mlId(names[i].ml)}return a});
   actors=[...hum,...bots.slice(0,Math.max(0,MAXP-list.length))];P=p0;P.name=SAVE.name;P.para='classic';P.sk=SAVE.eq.skin;wear(P);emptyKit(P);P.am={gray:0,blue:0,tan:0,red:0,rock:0};
   // everyone lands with nothing but fists
   solids.forEach((o,i)=>o.id=i);trees.forEach((t,i)=>t.id=i);let di=0;DOORS=[];for(const h of houses)for(const d of h.doors){d.id=di++;DOORS.push(d)}
   teamUp(hum.length,go);startFlight();actors.forEach((a,i)=>{a.i=i;a.air='plane';a.alt=1;a.sc=0;if(i>=hum.length){a.ammo=0;a.dry=0;a.para=pick(PARA).id;a.hx=a.x;a.hy=a.y;a.inv[0]=null;a.cur=3}});teamDrop()});
- if(NET.list.length<2)NET.mid=null;THR=[];kills=0;matchCoins=0;matchDmg=0;ended=false;spec=null;feed=[];fx=[];keys.KeyM=0;mapOpen=false;thSel='nade';cam.x=FL.x0;cam.y=FL.y0;makeMap()}
+ NET.n0=[solids.length,trees.length,IID];if(NET.list.length<2&&!DRN.live)NET.mid=null;THR=[];kills=0;matchCoins=0;matchDmg=0;ended=false;spec=null;feed=[];fx=[];keys.KeyM=0;mapOpen=false;thSel='nade';cam.x=FL.x0;cam.y=FL.y0;makeMap()}
 let DOORS=[],ended=false,spec=null;
 // ---- state in, state out
 const GK=['pistol','smg','shotgun','rifle','sniper','rocket','skyb','hail','deagle','revol','dual','burst','lmg','dbl','dmr','drum'],HK=['bandage','med','mini','big',...THK,'snow'],EMK=Object.keys(EM);
@@ -2760,8 +2765,8 @@ const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',B64
 const b64n=(v,n)=>{let s='';v=clamp(Math.round(v)||0,0,64**n-1);while(n--){s=B64[v%64]+s;v=Math.floor(v/64)}return s};
 function botPack(a){const q=packA(a),t=((q[2]%6.2832)+6.2832)%6.2832;return[a.i,q[0],q[1],t/6.2832*4095,q[3],q[4],q[5]+1,q[6]+(q[13]?8:0),q[7],q[8]&15,q[14]||0].map((v,i)=>b64n(v,BPL[i])).join('')}
 function botRead(s){for(let k=0;k+19<=s.length;k+=19){let j=k;const v=BPL.map(n=>{let r=0;while(n--)r=r*64+(B64V[s[j++]]||0);return r}),q=actors[v[0]];if(!q||q.net||q===P||q.dead)continue;const c=q.sc0==null?v[9]:q.sc0+((v[9]-q.sc0)&15);unpack(q,[v[1],v[2],v[3]/4095*6.2832,v[4],v[5],v[6]-1,v[7]&7,v[8],c,0,-1,0,0,v[7]>>3,v[10]])}}
-function netTick(){if(!NET.mid||NET.list.length<2)return;const n=performance.now();if(n-NET.last<45)return;NET.last=n;const o={s:packMe(),tk:(NET.tk=(NET.tk||0)+1)};
- let ev=NET.evs.slice(-60);while(ev.length>1&&JSON.stringify(ev).length>(LB.go?1300:2100))ev=ev.slice(4);o.e=ev;
+function netTick(){if(!NET.mid||DRN.live||NET.list.length<2&&!NET.wtc)return;const n=performance.now();if(n-NET.last<45)return;NET.last=n;const o={s:packMe(),tk:(NET.tk=(NET.tk||0)+1)};
+ let ev=NET.evs.slice(-60);while(ev.length>1&&JSON.stringify(ev).length>(LB.go||NET.wq?1300:2100))ev=ev.slice(4);o.e=ev;
  if(NET.host()){o.b=actors.filter(a=>!a.net&&a!==P&&!a.dead).map(botPack).join('');o.st=[storm.x|0,storm.y|0,storm.r|0,storm.nx|0,storm.ny|0,storm.nr|0,Math.round(storm.t*10)/10,storm.shr?1:0,storm.ph,storm.sx|0,storm.sy|0,storm.sr|0]}else{o.b=null;o.st=null}
  if(matchT()>12&&LB.go){LB.go=null;o.go=null}netSay(o);
  if(NET.host())for(const a of actors)if(a.net&&!a.dead){const p=NET.inMatch().find(q=>q.peer==a.net);if(!p&&matchT()>8){a.miss=(a.miss||0)+1;if(a.miss>60){a.alone=1;feed.unshift({s:a.name+' disconnected',l:3,sys:1});const nn=a.net;a.net=null;kill(a,null,'left');a.net=nn}}else a.miss=0}}
@@ -3083,9 +3088,9 @@ const hud9=hud;hud=function(dt){const W=innerWidth,H=innerHeight;
  if(P.air&&!P.dead){const pl2=P.air=='plane';box(W/2-190,H*.7,380,pl2?74:52,'#12265add',18,4);if(pl2){txt('Press '+keyName(boundTo('Space'))+' to jump',W/2,H*.7+34,26,'center','#ffd93b');txt('Below you: '+(near2()||'open country'),W/2,H*.7+60,17)}else txt(T-P.chT<.8?'Falling...':'Steer with '+['KeyW','KeyA','KeyS','KeyD'].map(k=>keyName(boundTo(k))).join(''),W/2,H*.7+34,22)}
  if(storm&&!P.dead&&!P.air&&Math.hypot(P.x-storm.x,P.y-storm.y)>storm.r){const a=Math.atan2(storm.y-P.y,storm.x-P.x);txt('You are in the storm! Run to the circle',W/2,118,24,'center',UIC.low);X.save();X.translate(W/2+Math.cos(a)*110,H/2+Math.sin(a)*110);X.rotate(a);poly('#fff',4,-12,-14,16,0,-12,14);X.restore()}
  else if(storm&&!storm.shr&&storm.t<10&&!P.dead)txt('Storm moves in '+Math.ceil(storm.t),W/2,118,22,'center','#ffd93b');
- if(P.dead&&spec){txt('Watching '+spec.name,W/2,H-60,24);txt('Click to switch, Esc for the menu'+(OWNER?', '+keyName(boundTo('KeyP'))+' for the mod menu':''),W/2,H-34,16)}
+ if(P.dead&&spec&&!DRN.on){txt('Watching '+spec.name,W/2,H-60,24);txt('Click to switch, Esc for the menu'+(OWNER?', '+keyName(boundTo('KeyP'))+' for the mod menu':''),W/2,H-34,16)}
  const mt=Math.max(0,matchT()|0);txt((mt/60|0)+':'+String(mt%60).padStart(2,'0'),W-20,34,18,'right');
- if(NET.mid)txt(NET.list.length+' online',W-20,54,14,'right','#8fe36f');
+ if(NET.mid&&NET.list.length>1)txt(NET.list.length+' online',W-20,54,14,'right','#8fe36f');
  dragGhost();bigMap(dt);if(emOpen)emWheel();fpsHud(dt)};
 function hitTone(dt){fpsHud(dt)}
 function fpsHud(dt){fpsV+=(1/Math.max(.001,rawDt)-fpsV)*.05;if(SAVE.set.showFps)txt(Math.round(fpsV)+' FPS',innerWidth-20,innerHeight/2,14,'right','#cfe0ff')}
@@ -4275,6 +4280,94 @@ function bumpTick(dt){if(!P||dt<=0)return;const lob=state=='lobby',D=BUMP.d,n=ac
  const f=Math.exp(-dt*9);for(const a of actors){if(a.kx||a.ky){if(bmOk(a)&&(a===P||mine(a))){a.x+=a.kx*dt;a.y+=a.ky*dt;a.bmd=1}a.kx*=f;a.ky*=f;if(Math.abs(a.kx)+Math.abs(a.ky)<6)a.kx=a.ky=0}if(a.bmd){a.bmd=0;const wet0=deep(a.x,a.y);push(a);if(wet0&&a.bpx!=null&&!deep(a.bpx,a.bpy)){a.x=a.bpx;a.y=a.bpy}}a.bpx=a.x;a.bpy=a.y}}
 update=(f=>function(dt){f(dt);if(state=='play'||state=='drop')bumpTick(dt)})(update);
 lobbyTick=(f=>function(dt){f(dt);if(state=='lobby')bumpTick(dt)})(lobbyTick);
+
+// ---- 07s_drone.js
+// ===== Drone cam. Only the owner has it. It flies over any live match, or over your own once you are out: follow anyone, fly around freely,
+// and zoom from one face out to the whole island. Joining a match that is already going works like this: the owner's request goes through the
+// channel only the owner can use, the computer running that match answers with the map number and everything that changed since the start =====
+const DRN={on:false,live:false,z:.72,free:false,mid:'',k:'',got:null,wait:0,ping:0,fin:0,el:null,list:false,drag:null,md:0,sig:''},DRF=.36;
+const DRB=()=>innerWidth<760?210:128,drFit=()=>Math.min(VW/(S+260),(VH-(DRB()+54)*DPR)/(S+260))/Z0,drZ=v=>{DRN.z=clamp(v,drFit(),3.2);drBar()},drCan=()=>OWNER&&P&&P.dead&&(state=='play'||state=='over')&&!VIC.on;
+zoomT=(f=>()=>DRN.on&&(state=='play'||state=='over')?DRN.z:f())(zoomT);
+// ---- answering: any match can be watched, also one player against bots, which normally sends nothing
+const bitS=(n,has)=>{let s='';for(let i=0;i<n;i+=6){let v=0;for(let j=0;j<6;j++)if(i+j<n&&has(i+j))v|=1<<j;s+=B64[v]}return s},bitG=(s,i)=>(B64V[s[i/6|0]]||0)>>(i%6)&1;
+function drSnap(){const g=NET.go,L=g.list,n0=NET.n0||[0,0,0],so=new Set(solids.map(o=>o.id)),tr=new Set(trees.map(t=>t.id)),it=new Set(items.map(i=>i.id)),sq={};for(const p in NET.seen)sq[p]=NET.seen[p];sq[NET.me]=NET.seq;const sid=id=>{const q=id.lastIndexOf('_'),i=L.indexOf(id.slice(0,q));return i<0?id:'#'+i+id.slice(q)};
+ return JSON.stringify({g,t:Math.round(matchT()*10)/10,f:FL?Math.round(FL.t*10)/10:99,nm:actors.slice(0,L.length).map(a=>a.name),c:chests.map((c,i)=>c.open&&!c.ad?i:-1).filter(i=>i>=0),so:bitS(n0[0],i=>so.has(i)),tr:bitS(n0[1],i=>tr.has(i)),it:bitS(n0[2],i=>it.has('g'+(i+1))),dr:bitS(DOORS.length,i=>DOORS[i].open),x:bitS(actors.length,i=>actors[i].dead),ad:AD.l.map(d=>[d.x,d.y,MYK.indexOf(d.c.k),d.a,Math.round(d.t*10)/10,d.c.open?1:0]),sq,
+  li:items.filter(i=>i.id[0]!='g'||!/^g\d+$/.test(i.id)).slice(-150).map(i=>[sid(i.id),i.x|0,i.y|0,i.k,i.q??-1,i.n??-1])})}
+function drAnswer(k){const s=drSnap(),l=[];for(let i=0;i<s.length;i+=900)l.push(s.slice(i,i+900));NET.wq=[];for(let r=0;r<2;r++)l.forEach((d,i)=>NET.wq.push([k,i,l.length,d]));clearInterval(NET.wi);NET.wi=setInterval(()=>{const c=NET.wq&&NET.wq.shift();netSay({wp:c||null});if(!c){NET.wq=null;clearInterval(NET.wi)}},300)}
+modHear=(f=>function(m){const d=m.data;if(d&&d.op=='watch'){if(m.sameTab||DRN.live||typeof d.wm!='string'||!NET.go||NET.gm!=d.wm||!(state=='play'||state=='over'))return;NET.wt=performance.now();if(!NET.wtc){NET.wtc=1;if(!NET.mid)NET.mid=NET.gm}if(typeof d.k=='string'&&NET.host())drAnswer(d.k);return}f(m)})(modHear);
+const drStop=()=>{if(!NET.wtc)return;NET.wtc=0;NET.wq=null;if(NET.list.length<2){NET.mid=null;netSay({s:null,b:null,st:null,e:null,wp:null})}};
+setInterval(()=>{if(NET.wtc&&performance.now()-NET.wt>45000)drStop()},3000);
+// ---- asking
+const drLive=()=>{const m=new Map();for(const p of NET.peers())if(!p.sameTab&&p.presence.ph=='M'&&typeof p.presence.mid=='string'&&p.peer!=NET.me){const l=m.get(p.presence.mid)||[];l.push(p);m.set(p.presence.mid,l)}return[...m]};
+const drAsk=k=>NET.room&&NET.room.emit('mod',{op:'watch',wm:DRN.mid,k:k||null,mid:null,peer:null}).catch(e=>{if(k)drFail(e&&e.code=='not_permitted'?'Only the owner can do that':'That did not go through. Try again')});
+function drFail(s){clearInterval(DRN.wait);DRN.wait=0;DRN.mid='';netSay({ph:'-',mid:null});showLoad(false);if(s)toast(s);if(page)render()}
+function droneTo(mid){if(!OWNER||state!='menu'||DRN.wait)return;if(!(NET.room&&NET.ok))return toast('You are offline right now');audioOn();uiS();DRN.mid=mid;DRN.k=rid(6);DRN.got=new Map();NET.seen={};netSay({ph:'M',mid,sp:null});toast('Connecting to the match...');showLoad(true);let t=0;setTimeout(()=>DRN.mid&&drAsk(DRN.k),350);
+ DRN.wait=setInterval(()=>{t+=.15;for(const p of NET.peers()){const w=p.presence.wp;if(p.presence.mid!=mid||!Array.isArray(w)||w[0]!=DRN.k||typeof w[3]!='string')continue;DRN.got.set(num(w[1]),w[3]);if(DRN.got.size>=num(w[2],99)){let s='';for(let i=0;i<DRN.got.size;i++)s+=DRN.got.get(i)||'';let o=null;try{o=JSON.parse(s)}catch(e){}if(!o||!o.g||!Array.isArray(o.g.list))continue;clearInterval(DRN.wait);DRN.wait=0;return droneBuild(o)}}
+  if(t>3.4&&t<3.6)drAsk(DRN.k);if(t>14)drFail('That match did not answer. It may be over, or that player still has an old version of the game open')},150)}
+function droneBuild(o){open(null);$('menu').classList.add('off');state='loading';setTimeout(()=>{const g=o.g,ps=NET.peers(),names=g.list.map((id,i)=>{const p=ps.find(q=>q.peer==id),r=p?p.presence:{};return{n:cleanName(r.n||o.nm&&o.nm[i]),sk:r.sk,bb:r.bb,gs:r.gs,ml:r.ml}});DRN.live=true;DRN.fin=0;
+ try{NET.mid=g.mid;NET.list=g.list;NET.seq=0;NET.evs=[];NET.seen={...(o.sq||{})};buildMatch(g.seed>>>0,g.list,names,g);P.i=-1;P.tm=-99;P.dead=true;P.air=null;P.hp=0;P.st=P.st||[];ended=true;
+  quiet=true;try{for(const i of o.c||[])if(chests[i])chests[i].open=true;for(const s of solids.slice())if(s.hp!=null&&s.id<NET.n0[0]&&!bitG(o.so,s.id))breakObj(s);trees=trees.filter(t=>bitG(o.tr,t.id));DOORS.forEach((d,i)=>{if(bitG(o.dr,i)){d.open=true;d.t=1}});items=items.filter(i=>!/^g\d+$/.test(i.id)||bitG(o.it,+i.id.slice(1)-1))}finally{quiet=false}
+  for(const[id,x,y,k,q,n]of o.li||[])if(NM[k])items.push({id:String(id)[0]=='#'?String(id).replace(/^#(\d+)/,(_,i)=>g.list[i]):String(id),x:num(x),y:num(y),k,p:R(0,7),b:T-9,...(G[k]?{q:clamp(num(q),0,5)|0,n:num(n)}:num(n)>1?{n:num(n)|0}:{})});
+  FL.t=num(o.f);matchT0=performance.now()-num(o.t)*1000;AD.t=num(o.t);(o.ad||[]).forEach(([x,y,k,a,t,op],i)=>{dropStart(i,x,y,k?1:0,a);const d=AD.l[i];d.t=num(t);d.sT=9;if(d.t>=ADLAND)dropLand(d);if(op)d.c.open=true});actors.forEach((a,i)=>{if(bitG(o.x,i)){a.dead=true;a.hp=0}});navReset();makeMap(2600);
+ }catch(e){console.error(e);DRN.live=false;state='menu';$('menu').classList.remove('off');return drFail('That match could not be opened')}
+ fx=[];feed=[];AD.msg=null;shake=0;state='play';showLoad(false);music(false);DRN.on=true;DRN.free=false;DRN.ping=0;drNext(0);const a=spec||actors[0];P.x=a.x;P.y=a.y;cam.x=a.x;cam.y=a.y;DRN.z=.72;drShow(true)},60)}
+// ---- flying it
+const drL=()=>actors.filter(a=>!a.dead&&a!==P).sort((a,b)=>!!b.net-!!a.net||a.i-b.i);
+function drTo(a){if(!a)return;spec=a;DRN.free=false;drBar()}
+function drNext(d){const l=drL();if(!l.length){spec=null;return}const i=l.indexOf(spec);drTo(l[i<0?0:(i+d+l.length)%l.length])}
+function drFree(){if(DRN.free)return;const c=spec||{x:cam.x,y:cam.y};P.x=c===spec?cam.x:c.x;P.y=c===spec?cam.y:c.y;spec=null;DRN.free=true;drBar()}
+nextSpec=(f=>function(){if(!DRN.on)return f();if(DRN.md)return;if(!DRN.free)drNext(1)})(nextSpec);
+function droneOn(){if(!drCan()||DRN.on)return;DRN.on=true;DRN.free=!spec;DRN.z=zoomT();DRN.z=SAVE.set.zoom/100*.72;$('res').classList.remove('on');drShow(true)}
+function droneOff(){const l=DRN.live;DRN.on=DRN.live=DRN.free=false;DRN.list=false;DRN.mid='';drShow(false);if(l){leave();setTimeout(()=>{if(state=='menu')OV.c=null},300)}else if(P&&P.dead&&!spec)nextSpec()}
+leave=(f=>function(again){const l=DRN.live;if(DRN.on||l){DRN.on=DRN.live=DRN.free=false;DRN.mid='';drShow(false)}NET.wtc=0;NET.wq=null;NET.go=null;NET.gm='';netSay({wp:null});f(l?undefined:again)})(leave);
+checkEnd=(f=>function(a){if(!DRN.live)return f(a);const l=actors.filter(q=>!q.dead);if(DRN.fin||new Set(l.map(q=>MT.z>1?'t'+q.tm:q.i)).size>1)return;DRN.fin=T;toast(l.length?l.map(q=>q.name).slice(0,4).join(' and ')+' won the match':'The match is over')})(checkEnd);
+let drGone=0;
+update=(f=>function(dt){f(dt);if(!DRN.on)return;if(!P||!(state=='play'||state=='over')||!P.dead)return state=='menu'||state=='lobby'?0:P&&!P.dead?droneOff():0;
+ // free flight: the same keys as walking, faster the further out you are
+ const tx=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName),dx=tx?0:!!(keys.KeyD||keys.ArrowRight)-!!(keys.KeyA||keys.ArrowLeft),dy=tx?0:!!(keys.KeyS||keys.ArrowDown)-!!(keys.KeyW||keys.ArrowUp);if(dx||dy){drFree();const l=Math.hypot(dx,dy),v=620/Math.max(.12,DRN.z);P.x+=dx/l*v*rawDt;P.y+=dy/l*v*rawDt}if(DRN.free){P.x=clamp(P.x,-200,S+200);P.y=clamp(P.y,-200,S+200)}
+ if(!tx&&(keys.zIn||keys.zOut))drZ(DRN.z*Math.exp((keys.zIn?1:-1)*rawDt*1.6));
+ if(DRN.live){if((DRN.ping+=rawDt)>12){DRN.ping=0;drAsk()}const on=NET.peers().some(p=>!p.sameTab&&p.presence.ph=='M'&&p.presence.mid==NET.mid);drGone=on?0:drGone+rawDt;if(DRN.fin&&T-DRN.fin>9||drGone>6){if(drGone>6)toast('That match is over');drGone=0;droneOff();return}}
+ if((DRN.bt=(DRN.bt||0)-rawDt)<=0){DRN.bt=.2;drBar()}})(update);
+// ---- mouse and keys. Wheel zooms, dragging moves the drone, clicking somebody follows them
+const drIn=e=>DRN.on&&!mapOpen&&(state=='play'||state=='over')&&e.target===cv,drW=(x,y)=>[cam.x+(x*DPR-VW/2)/Z,cam.y+(y*DPR-VH/2)/Z];
+addEventListener('wheel',e=>{if(!drIn(e))return;e.preventDefault();e.stopImmediatePropagation();const o=drW(e.clientX,e.clientY),z=DRN.z;drZ(z*Math.exp(-clamp(e.deltaY*(e.deltaMode?30:1),-240,240)*.0017));if(DRN.free){const k=1-z/DRN.z;P.x+=(o[0]-P.x)*k;P.y+=(o[1]-P.y)*k}},{passive:false,capture:true});
+addEventListener('mousedown',e=>{if(!drIn(e)||e.button)return;DRN.md=1;setTimeout(()=>DRN.md=0,0);DRN.drag={x:e.clientX,y:e.clientY,m:0}},true);
+addEventListener('mousemove',e=>{const d=DRN.drag;if(!d||!DRN.on)return;const x=e.clientX-d.x,y=e.clientY-d.y;if(!d.m&&Math.hypot(x,y)<6)return;d.m=1;d.x=e.clientX;d.y=e.clientY;drFree();const u=x*DPR/Z,v=y*DPR/Z;P.x-=u;P.y-=v;cam.x-=u;cam.y-=v});
+addEventListener('mouseup',e=>{const d=DRN.drag;DRN.drag=null;if(!d||d.m||!DRN.on)return;const[x,y]=drW(e.clientX,e.clientY);let b=null,m=46*DPR/Z+20;for(const a of drL()){const q=Math.hypot(a.x-x,a.y-y);if(q<m){m=q;b=a}}if(b){uiS();drTo(b)}});
+addEventListener('keydown',e=>{if(!DRN.on||!(state=='play'||state=='over')||e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const c=e.code;if(c=='Equal'||c=='NumpadAdd')keys.zIn=1;else if(c=='Minus'||c=='NumpadSubtract')keys.zOut=1;else if(e.repeat)return;else if(c=='KeyE'||c=='Tab'){uiS();drNext(e.shiftKey?-1:1)}else if(c=='KeyQ'){uiS();drNext(-1)}else if(c=='KeyF'){uiS();DRN.free?drNear():drFree()}else if(c=='Digit0'){uiS();drAll()}else return;e.preventDefault();e.stopImmediatePropagation()},true);
+addEventListener('keyup',e=>{if(e.code=='Equal'||e.code=='NumpadAdd')keys.zIn=0;if(e.code=='Minus'||e.code=='NumpadSubtract')keys.zOut=0},true);
+const drNear=()=>{const l=drL().sort((a,b)=>Math.hypot(a.x-cam.x,a.y-cam.y)-Math.hypot(b.x-cam.x,b.y-cam.y));l[0]?drTo(l[0]):0},drAll=()=>{if(DRN.z<=drFit()*1.02){drZ(.72);return}drFree();P.x=P.y=S/2;drZ(0)};
+// ---- the bar at the bottom
+function drShow(on){let e=DRN.el;if(!e){e=DRN.el=el('div',{id:'drn'});document.body.append(e);
+  const b=(c,s,t,f)=>el('button',{type:'button',className:c,title:t,ariaLabel:t,on:{click:v=>{uiS();f();v.currentTarget.blur()}}},s),z=el('input',{type:'range',min:0,max:1000,className:'dzr',ariaLabel:'Zoom',on:{input:()=>drZ(drFit()*Math.pow(3.2/drFit(),z.value/1000)),change:()=>z.blur()}});DRN.zr=z;
+  DRN.nm=el('button',{type:'button',className:'dnm',title:'Show everyone',on:{click:v=>{uiS();DRN.list=!DRN.list;drBar();v.currentTarget.blur()}}});DRN.ls=el('div',{className:'dls'});DRN.fb=b('btn s b','Fly freely','Move with W A S D, or drag the ground',()=>DRN.free?drNear():drFree());DRN.wb=b('btn s b','Whole map','Zoom all the way out',()=>drAll());
+  e.append(DRN.ls,el('div',{className:'dbr'},el('span',{className:'dtg'},'Drone cam'),b('btn s v','\u2039','Player before (Q)',()=>drNext(-1)),DRN.nm,b('btn s v','\u203a','Next player (E)',()=>drNext(1)),el('span',{className:'dzz'},b('btn s b','\u2212','Zoom out',()=>drZ(DRN.z/1.35)),z,b('btn s b','+','Zoom in',()=>drZ(DRN.z*1.35))),DRN.fb,DRN.wb,DRN.xb=b('btn s r','Leave','Stop using the drone',()=>droneOff())),el('p',{className:'sm'},'Scroll to zoom. Q and E switch players. W A S D or dragging flies. Click a player to follow them.'))}
+ e.classList.toggle('on',!!on);DRN.sig='';if(on)drBar()}
+const drG=a=>{const g=a.inv&&a.inv[a.cur];return a.use?NM[a.use.k]||'':g?NM[g.k]:a.ml&&MEL[a.ml]?MEL[a.ml].n:'Fists'},drFace=a=>{const c=icon(44,40,()=>{X.translate(0,4);X.scale(.42,.42);pvBody(null,1,a.sk)});c.style.cssText='width:36px;height:33px;flex:none';return c};
+function drBar(){if(!DRN.on||!DRN.el)return;const f=drFit(),v=Math.round(Math.log(DRN.z/f)/Math.log(3.2/f)*1000);if(document.activeElement!==DRN.zr&&+DRN.zr.value!=v)DRN.zr.value=v;DRN.fb.textContent=DRN.free?'Follow someone':'Fly freely';DRN.xb.textContent=DRN.live?'Leave match':'Close drone';
+ const a=DRN.free?null:spec,l=drL(),s=JSON.stringify([a&&[a.i,a.name,a.hp|0,a.sh|0,drG(a),a.air,a.sk],DRN.list,DRN.list&&l.map(q=>[q.i,q.hp/5|0,q.sh/5|0,q.name])]);if(s==DRN.sig)return;DRN.sig=s;
+ const hp=q=>q.air?'In the air':Math.max(0,Math.ceil(q.hp))+' health'+(q.sh>0?', '+Math.ceil(q.sh)+' shield':'');
+ DRN.nm.replaceChildren(...(a?[drFace(a),el('span',{},el('b',{},a.name),el('small',{},(a.net?'Player':'Bot')+', '+hp(a)+', '+drG(a)))]:[el('span',{},el('b',{},'Flying freely'),el('small',{},l.length+' alive. Press for the list'))]));
+ DRN.ls.classList.toggle('on',DRN.list);if(DRN.list){const y=DRN.ls.scrollTop;DRN.ls.replaceChildren(...l.map(q=>el('button',{type:'button',className:'dpl'+(q===a?' me':'')+(q.net?' rl':''),on:{click:()=>{uiS();drTo(q)}}},drFace(q),el('span',{},el('b',{},q.name),el('small',{},(q.net?'Player':'Bot')+', '+hp(q))))));DRN.ls.scrollTop=y}}
+// ---- names and health over everybody, and a clean picture of the whole island when you are far out
+function drTags(){X.setTransform(DPR,0,0,DPR,0,0);const W=innerWidth,H=innerHeight,far=Z<DRF*DPR*.75;for(const a of actors){if(a.dead||a===P||a.air=='plane')continue;const x=((a.x-cam.x)*Z+VW/2)/DPR,y=((a.y-cam.y)*Z+VH/2)/DPR;if(x<-60||y<-60||x>W+60||y>H+60)continue;const r=Math.max(far?11:0,34*Z/DPR),t=y-r-(far?8:15);if(far&&!a.net&&a!==spec){}else txt(a.name,x,t-6,a.net||a===spec?15:12.5,'center',a===spec?'#ffd93b':a.net?'#7dffb0':'#ffffff');const w=far&&!a.net?22:42;box(x-w/2,t,w,6,'#0d0a24',2.5,0);if(a.hp>0)box(x-w/2,t,w*Math.min(1,a.hp/100),6,a.hp<35?UIC.low:UIC.hp,2.5,0);if(a.sh>0)box(x-w/2,t-4,w*Math.min(1,a.sh/100),3.4,UIC.sh,1.5,0)}}
+function drFar(dt){X.setTransform(1,0,0,1,0,0);X.fillStyle='#3f82d0';X.fillRect(0,0,VW,VH);SX=SY=0;setW();if(!OV.c)makeMap(2600);X.imageSmoothingQuality='high';X.drawImage(OV.c,0,0,S,S);const u=DPR/Z;
+ for(const c of chests)if(c.ad&&!c.open){X.lineWidth=3*u;X.strokeStyle='#ff4a3d';X.beginPath();X.arc(c.x,c.y,(13+SN(T*5)*2)*u,0,7);X.stroke();ce(c.x,c.y,6*u,'#ff4a3d',2.4*u)}
+ X.lineCap='round';for(const b of bul){const v=Math.hypot(b.vx,b.vy)||1;X.lineWidth=2.4*u;X.strokeStyle='#ffe07a';X.beginPath();X.moveTo(b.x,b.y);X.lineTo(b.x-b.vx/v*90,b.y-b.vy/v*90);X.stroke()}
+ if(FL&&!FL.gone)airLayer();for(const p of fx){p.l-=dt;if(p.bm){X.globalAlpha=clamp(p.l*2,0,1);circ(p.x,p.y,p.R*.6,'#ff9a3c',0);X.globalAlpha=1}}fx=fx.filter(p=>p.l>0);
+ X.beginPath();X.rect(-9000,-9000,S+18000,S+18000);X.arc(storm.x,storm.y,Math.max(0,storm.r),0,7);X.fillStyle=UIC.storm;X.fill('evenodd');X.beginPath();X.arc(storm.x,storm.y,Math.max(0,storm.r),0,7);X.lineWidth=3*u;X.strokeStyle=UIC.ring;X.stroke();X.beginPath();X.arc(storm.nx,storm.ny,Math.max(0,storm.nr),0,7);X.lineWidth=2.4*u;X.strokeStyle='#ffffff';X.setLineDash([12*u,9*u]);X.stroke();X.setLineDash([]);
+ for(const a of actors){if(a.dead||a===P||a.air=='plane')continue;const r=(a.net||a===spec?11:7.5)*u;if(a===spec||a.net){X.globalAlpha=.35;circ(a.x,a.y,r*1.7,a===spec?'#ffd93b':'#7dffb0',0);X.globalAlpha=1}X.save();X.translate(a.x,a.y);X.rotate(a.a);poly('#ffffff',1.6*u,r*1.75,0,r*.8,-r*.62,r*.8,r*.62);X.restore();skHead(a.sk,a.x,a.y,r,colOf(a))}hud(dt)}
+// far out, the picture stays over the island instead of drifting out to sea, and the whole island sits above the bar
+function drHold(){const w=VW/Z,h=(VH-(DRB()+54)*DPR)/Z,o=(DRB()-54)/2*DPR/Z,m=130,k=(c,v)=>v>=S+2*m?S/2:clamp(c,v/2-m,S+m-v/2);if(Z<DRF*DPR){cam.x=k(cam.x,w);cam.y=k(cam.y-o,h)+o;if(DRN.free){P.x=k(P.x,w);P.y=k(P.y-o,h)+o}}}
+tag=(f=>function(a){if(!DRN.on)f(a)})(tag);
+draw=(f=>function(dt){if(DRN.on&&(state=='play'||state=='over'))drHold();const on=DRN.on&&(state=='play'||state=='over');if(on&&Z<DRF*DPR*.75)drFar(dt);else f(dt)})(draw);
+hud=(f=>function(dt){if(DRN.on&&(state=='play'||state=='over')&&!mapOpen)drTags();f(dt)})(hud);
+watchTick=(f=>function(){if(!DRN.live)f()})(watchTick);
+// ---- a button to switch it on when you are out of your own match
+const drB=el('button',{type:'button',className:'btn s v',id:'drb',on:{click:()=>{uiS();droneOn()}}},'Drone cam');document.body.append(drB);setInterval(()=>{const on=drCan()&&!DRN.on&&!$('res').classList.contains('on')&&!$('dlg').classList.contains('on');if(drB.classList.contains('on')!=on)drB.classList.toggle('on',on)},250);
+// ---- the list of live matches, at the top of the Mod page
+function drAdmin(){const box=el('div'),draw=()=>{const l=drLive(),s=JSON.stringify(l.map(([m,q])=>[m,q.map(p=>[p.peer,p.presence.n])]));if(box.dataset.s===s)return;box.dataset.s=s;box.replaceChildren(...(l.length?l.map(([m,q])=>el('div',{className:'row'},partyFace(skId(q[0].presence.sk),44),el('div',{},q.map(p=>cleanName(p.presence.n)).slice(0,5).join(', ')+(q.length>5?' and '+(q.length-5)+' more':''),el('div',{className:'sm'},(q.length==1?'1 real player':q.length+' real players')+', '+MODES[clamp(num(q[0].presence.md),0,2)|0][0])),btn('Watch',()=>droneTo(m),'g s'))):[el('p',{className:'sm'},'Nobody is in a match right now. Matches show up here by themselves.')]))},iv=setInterval(()=>{if(!box.isConnected)return clearInterval(iv);draw()},700);draw();return[el('h4',{},'Live matches'),el('p',{className:'sm',style:'margin-bottom:9px'},'Fly your drone over any match. Players are not told, and nobody else can do this.'),box]}
+PG.mod=(f=>()=>OWNER?[...drAdmin(),...f()]:f())(PG.mod);
 
 // ---- 08_main.js
 // ===== Main loop glue =====
