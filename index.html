@@ -989,7 +989,7 @@ G.pistol.len=14;G.smg.len=28;G.shotgun.len=41;G.rifle.len=51;G.sniper.len=66;
 const up2=update;update=function(dt){const g=!P.dead&&state=='play'&&P.inv[P.cur],to=zoomT();zf+=(to-zf)*Math.min(1,dt*6);if(Math.abs(to-zf)<.001)zf=to;Z=Z0*zf;up2(dt)};
 </script>
 <script>
-const WV=88;
+const WV=90;
 // ---- 01_core.js
 // ===== Core: saved data, settings, keys, sound, colours =====
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -1869,7 +1869,7 @@ function groundBase(){
  for(const[c,k]of RDC){X.lineWidth=RU*k;X.strokeStyle=c;X.stroke(ROAD)}{const o=X.lineCap;X.lineCap='butt';X.lineWidth=RU*.468;X.setLineDash([RU*.255,RU*.16]);X.strokeStyle='#c4955c';X.stroke(ROAD);X.lineCap=o}X.lineWidth=RU*.309;X.setLineDash([]);X.strokeStyle='#d2a56c';X.stroke(ROAD);
  // river
  river();
- X.restore();X.save();setU();X.clip(landPath());river();X.restore();setW()}
+ X.restore();rivMouth();setW()}
 // town squares, the pier and fallen leaves: painted into the ground tiles
 function topBase(){
  for(const p of POI){const x=wp(p[1]),y=wp(p[2]);if(!vis(x,y,Math.max(p.zw,p.zh)+40))continue;const t=p.t;put(plateSpr(t),x,y,t.zw*2+80,t.zh*2+80);mouths(p,x,y);if(t.ex)for(const[k,a,b,w,h,f,z=1]of t.ex)if(vis(x+a,y+b,Math.max(w,h)*z/2))put(spr(k,w,h,f,1.2),x+a,y+b,w*z,h*z);
@@ -1933,7 +1933,7 @@ function mapTop(x,y,m,big){X.setTransform(DPR,0,0,DPR,0,0);const Q=camOn(),R0=bi
 const TILES={m:new Map(),old:new Map(),s:0,sea:true,l:[],made:0,w:0,fl:new Map(),f:new Map(),b:[0,0,0,0]},TW=512,TM=3;
 let tileSea=(i,j)=>{const k=i+','+j;let v=TILES.fl.get(k);if(v==null){v=0;for(let a=0;a<=8;a++)for(let b=0;b<=8;b++){const x=(i+a/8)*TW,y=(j+b/8)*TW;if(!hit(ISLE,x,y)||hit(ISLE,x,y,30))v|=1;else v|=2;if(hit(ISLE,x,y,30))v|=4}TILES.fl.set(k,v)}return v};
 function tileMake(i,j){const k=i+','+j,s=TILES.s,c=document.createElement('canvas'),n=Math.ceil((TW+TM*2)*s);c.width=c.height=n;const o=[X,cam.x,cam.y,Z,VW,VH,SX,SY];X=c.getContext('2d');try{cam.x=(i+.5)*TW;cam.y=(j+.5)*TW;Z=n/(TW+TM*2);VW=VH=n;SX=SY=0;X.lineJoin=X.lineCap='round';const v=tileSea(i,j);if(v&1){X.setTransform(1,0,0,1,0,0);X.fillStyle='#3f82d0';X.fillRect(0,0,n,n);setU();seaBase()}setW();groundBase();setW();topBase();
-  if(v&4&&!TILES.f.has(k)){const q=document.createElement('canvas');q.width=q.height=Math.ceil(n*.6);const z0=Z;X=q.getContext('2d');Z=q.width/(TW+TM*2);VW=VH=q.width;setU();X.lineJoin=X.lineCap='round';X.lineWidth=18.4;X.strokeStyle='#e4f5ff';X.stroke(ISLE);X.globalCompositeOperation='destination-out';X.lineWidth=12.6;X.stroke(ISLE);X.fill(ISLE);Z=z0;TILES.f.set(k,{c:q,x:i*TW-TM,y:j*TW-TM});if(TILES.f.size>40)TILES.f.delete(TILES.f.keys().next().value)}}finally{[X,cam.x,cam.y,Z,VW,VH,SX,SY]=o}
+  if(v&4&&!TILES.f.has(k)){const q=document.createElement('canvas');q.width=q.height=Math.ceil(n*.6);const z0=Z;X=q.getContext('2d');Z=q.width/(TW+TM*2);VW=VH=q.width;setU();X.lineJoin=X.lineCap='round';X.lineWidth=18.4;X.strokeStyle='#e4f5ff';X.stroke(ISLE);X.globalCompositeOperation='destination-out';X.lineWidth=12.6;X.stroke(ISLE);X.fill(ISLE);{const m=mouthAt(),x=m[0]+m[2]*6,y=m[1]+m[3]*6,g=X.createRadialGradient(x,y,9,x,y,19);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');X.beginPath();X.arc(x,y,19,0,7);X.fillStyle=g;X.fill()}Z=z0;TILES.f.set(k,{c:q,x:i*TW-TM,y:j*TW-TM});if(TILES.f.size>40)TILES.f.delete(TILES.f.keys().next().value)}}finally{[X,cam.x,cam.y,Z,VW,VH,SX,SY]=o}
  TILES.m.set(k,c);TILES.made++;const[i0,i1,j0,j1]=TILES.b,cap=Math.max((i1-i0+3)*(j1-j0+3)+4,Math.min(80,(LITE?13e6:26e6)/(n*n)|0));if(TILES.m.size>cap)for(const q of TILES.m.keys()){if(TILES.m.size<=cap)break;const[a,b]=q.split(',').map(Number);if(a<i0-1||a>i1+1||b<j0-1||b>j1+1)TILES.m.delete(q)}return c}
 function tileView(){TILES.made=0;TILES.off=Z<Z0*.3||X.canvas!==cv;if(TILES.off){TILES.sea=true;TILES.l=[];return}
  // the pieces are painted again only when they would look blurry, or are far sharper than needed. Until the new ones are ready the old ones stay up
@@ -8679,6 +8679,10 @@ const cauLay=(k,dx,dy,al)=>{X.save();X.translate(dx,dy);X.scale(k,k);X.globalAlp
 // only on the water: the outline of the land, moved out to where the sand ends
 let SEAP=null,RIVP=null,LNDP=null;const landPath=()=>{if(LNDP)return LNDP;const n=gISLE.length,p=new Path2D();let ar=0;for(let i=0;i<n;i++){const a=gISLE[i],b=gISLE[(i+1)%n];ar+=a[0]*b[1]-b[0]*a[1]}const s=ar>0?1:-1;gISLE.forEach((q,i)=>{const a=gISLE[(i+n-1)%n],b=gISLE[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,x=q[0]+dy/l*s*8.4,y=q[1]-dx/l*s*8.4;i?p.lineTo(x,y):p.moveTo(x,y)});p.closePath();return LNDP=p};
 let seaPath=()=>{if(!SEAP){SEAP=new Path2D(landPath());SEAP.rect(-900,-900,3000,3000)}return SEAP};
+// where the river meets the sea: the water widens and runs straight into it. No beach and no surf in between
+let MTHP=null;const mouthAt=()=>{if(MTHP)return MTHP;const i=FLOW.findIndex((q,i)=>i>60&&!hit(ISLE,wp(q[0]),wp(q[1]))),q=FLOW[i>0?i:FLOW.length-1];setW();return MTHP=[q[0],q[1],q[3],-q[2]]};
+function rivMouth(){const m=mouthAt();setU();X.save();X.translate(m[0],m[1]);X.rotate(Math.atan2(m[3],m[2]));const fan=(h,H,a,b,c)=>{X.beginPath();X.moveTo(a,-h);X.lineTo(-2,-h);X.bezierCurveTo(b*.45,-h,b*.8,-h*1.05,b,-H);X.lineTo(b,H);X.bezierCurveTo(b*.8,h*1.05,b*.45,h,-2,h);X.lineTo(a,h);X.closePath();X.fillStyle=c;X.fill()},gr=(c,e)=>{const g=X.createLinearGradient(-7,0,13,0);g.addColorStop(0,c+'00');g.addColorStop(.25,c);g.addColorStop(.62,c);g.addColorStop(1,e);return g};
+ fan(6.35,9.6,-7,9.2,gr('#8fcaf5','#8cc6f3'));fan(5.45,8.6,-7,12.8,gr('#5aa5e6','#5fa6e8'));fan(3.32,6.4,-7,12.8,gr('#468fd6','#5fa6e800'));X.restore()}
 const rivPath=()=>{if(RIVP)return RIVP;RIVP=new Path2D();for(const a of FLOW)RIVP.lineTo(a[0],a[1]);return RIVP};
 function seaGlow(){const o=X.getTransform();X.save();setU();X.clip(seaPath(),'evenodd');setW();cauLay(2.5,T*13%750,Math.sin(T*.35)*16+T*5%750,.2);if(LITE<2)cauLay(3.7,-T*9%1110,-T*7%1110+Math.cos(T*.3)*20,.13);X.restore();X.globalAlpha=1;X.setTransform(o)}
 // the same light runs down the river and over the lake
@@ -8977,7 +8981,7 @@ clanDb=()=>DB.uid&&ACC.user&&ACC.ok?ACC.db:null;clanWhy=()=>DB.wait?'Checking yo
 uiNet=(f=>function(){f();if(DB.wait&&!BANNED&&!NET.ok){$('ns2').className='off';$('ns2').textContent='Connecting...'}else if($('ns2').textContent=='Connecting...'){netSig='';f()}})(uiNet);
 // ---- a new version is out. A browser can keep an old copy of this page for a while, and some people never close the tab. The page asks for the number of the
 // newest version now and then. Just opened and already old: it gets the new one right away. Later on there is a button in the menu, never in a match
-const UPD={v:'b8f2b04185',n:'',q:0,go:0,b:el('button',{type:'button',id:'upd',hidden:true,on:{click:()=>{uiS();updGo()}}},el('span',{},'A new update is out'),el('b',{},'Refresh'))};document.body.append(UPD.b);
+const UPD={v:'f2bd06fd9e',n:'',q:0,go:0,b:el('button',{type:'button',id:'upd',hidden:true,on:{click:()=>{uiS();updGo()}}},el('span',{},'A new update is out'),el('b',{},'Refresh'))};document.body.append(UPD.b);
 async function updGo(){if(UPD.go)return;UPD.go=1;UPD.b.lastChild.textContent='One moment...';try{sessionStorage.setItem('rr_upd',UPD.n)}catch(e){}try{save();await Promise.race([fetch(location.pathname,{cache:'reload'}).then(r=>r.text()),new Promise(r=>setTimeout(r,9000))])}catch(e){}location.reload()}
 const updTried=()=>{try{return sessionStorage.getItem('rr_upd')==UPD.n}catch(e){return true}},updBusy=()=>{const a=document.activeElement;return!!a&&/INPUT|TEXTAREA/.test(a.tagName)&&!!a.value||$('dlg').classList.contains('on')||RW.on};
 function updTick(){const on=!!UPD.n&&!UPD.go&&state=='menu'&&!RW.on;if(on&&performance.now()<20000&&!updTried()&&!updBusy())return updGo();if(UPD.b.hidden==on)UPD.b.hidden=!on&&!(UPD.go&&state=='menu')}
